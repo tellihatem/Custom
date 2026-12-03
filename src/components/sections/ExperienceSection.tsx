@@ -65,8 +65,9 @@ export function ExperienceSection({ section }: ExperienceSectionProps) {
                                 {/* Content */}
                                 <div className="flex-1 ml-8 md:ml-0">
                                     <div
-                                        className={`p-6 rounded-2xl bg-white dark:bg-slate-800 shadow-sm ${index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'
+                                        className={`p-6 rounded-2xl shadow-sm ${index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'
                                             }`}
+                                        style={{ backgroundColor: theme?.surfaceColor }}
                                     >
                                         {/* Date */}
                                         <div

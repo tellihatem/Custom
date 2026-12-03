@@ -45,7 +45,7 @@ export default function DashboardLayout({
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
             {/* Sidebar */}
-            <aside className="fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col z-40">
+            <aside className="fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden md:flex flex-col z-40">
                 {/* Logo */}
                 <div className="p-6">
                     <Link href="/dashboard" className="flex items-center gap-3">
@@ -135,8 +135,44 @@ export default function DashboardLayout({
                 </div>
             </aside>
 
+            {/* Top bar on small screens, where the sidebar is hidden */}
+            <header className="md:hidden sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-between px-4 h-14">
+                    <Link href="/dashboard" className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center">
+                            <Sparkles className="w-4 h-4 text-white" />
+                        </div>
+                        <span className="text-lg font-bold">THODZ</span>
+                    </Link>
+                    <div className="flex items-center gap-1">
+                        {navItems.map((item) => (
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                aria-label={item.label}
+                                className={cn(
+                                    'p-2 rounded-lg transition-colors',
+                                    pathname === item.href
+                                        ? 'bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-400'
+                                        : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+                                )}
+                            >
+                                <item.icon className="w-5 h-5" />
+                            </Link>
+                        ))}
+                        <button
+                            onClick={handleSignOut}
+                            aria-label="Sign out"
+                            className="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+                        >
+                            <LogOut className="w-5 h-5" />
+                        </button>
+                    </div>
+                </div>
+            </header>
+
             {/* Main Content */}
-            <main className="ml-64 min-h-screen">
+            <main className="md:ml-64 min-h-screen">
                 {children}
             </main>
         </div>

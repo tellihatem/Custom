@@ -58,7 +58,8 @@ export function SkillsSection({ section }: SkillsSectionProps) {
                     {(content.skills || []).map((skill, index) => (
                         <div
                             key={skill.id || index}
-                            className="p-6 rounded-xl bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-shadow"
+                            className="p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
+                            style={{ backgroundColor: theme?.surfaceColor }}
                         >
                             <div className="flex items-center justify-between mb-3">
                                 <EditableText

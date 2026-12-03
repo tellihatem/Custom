@@ -72,7 +72,7 @@ export function AboutSection({ section }: AboutSectionProps) {
                         {content.highlights && content.highlights.length > 0 && (
                             <div className="grid grid-cols-3 gap-4 pt-6">
                                 {content.highlights.map((highlight, index) => (
-                                    <div key={index} className="text-center p-4 rounded-xl bg-white dark:bg-slate-800 shadow-sm">
+                                    <div key={index} className="text-center p-4 rounded-xl shadow-sm" style={{ backgroundColor: theme?.backgroundColor }}>
                                         <div
                                             className="text-2xl font-bold mb-1"
                                             style={{ color: theme?.primaryColor }}
